@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🔥 Quiz – Compatibilité</title>
+<style>
+body { font-family: Arial; background:#111; color:#fff; text-align:center; }
+#quiz, #result { display:none; }
+button { margin:10px; padding:10px 20px; background:#ff0066; border:none; color:white; border-radius:8px; cursor:pointer; }
+button:hover { background:#ff3385; }
+</style>
+</head>
+<body>
+
+<h1>🔥 Quiz – Compatibilité</h1>
+<div id="start">
+  <button id="startBtn">Commencer</button>
+</div>
+
+<div id="quiz">
+  <p id="question"></p>
+  <div id="options"></div>
+  <button id="nextBtn">Suivant</button>
+</div>
+
+<div id="result">
+  <h2>Résultat</h2>
+  <p id="score"></p>
+  <p id="message"></p>
+</div>
+
+<script>
+const questions = [
+  { q: "Quand ton désir monte, tu préfères :", 
+    a: ["Prendre le contrôle", "Te laisser guider", "Que ça devienne un vrai duel"], correct: 0 },
+  { q: "Le lieu qui t’excite le plus :", 
+    a: ["Un endroit public risqué", "Ton lit avec ambiance", "Un lieu inattendu"], correct: 1 },
+  { q: "Tu préfères :", 
+    a: ["Les longues préliminaires lentes", "Les sessions brèves mais intenses", "Une alternance des deux"], correct: 2 }
+];
+
+let current = 0;
+let score = 0;
+
+const startBtn = document.getElementById("startBtn");
+const quizDiv = document.getElementById("quiz");
+const startDiv = document.getElementById("start");
+const nextBtn = document.getElementById("nextBtn");
+const questionEl = document.getElementById("question");
+const optionsEl = document.getElementById("options");
+const resultDiv = document.getElementById("result");
+const scoreEl = document.getElementById("score");
+const messageEl = document.getElementById("message");
+
+startBtn.addEventListener("click", () => {
+  startDiv.style.display = "none";
+  quizDiv.style.display = "block";
+  showQuestion();
+});
+
+nextBtn.addEventListener("click", () => {
+  const selected = document.querySelector("input[name='option']:checked");
+  if (!selected) return;
+  if (parseInt(selected.value) === questions[current].correct) score++;
+  current++;
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    showResult();
+  }
+});
+
+function showQuestion() {
+  const q = questions[current];
+  questionEl.textContent = q.q;
+  optionsEl.innerHTML = "";
+  q.a.forEach((opt, i) => {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="option" value="${i}"> ${opt}`;
+    optionsEl.appendChild(label);
+    optionsEl.appendChild(document.createElement("br"));
+  });
+}
+
+function showResult() {
+  quizDiv.style.display = "none";
+  resultDiv.style.display = "block";
+  const percent = Math.round((score / questions.length) * 100);
+  scoreEl.textContent = `Compatibilité : ${percent}%`;
+
+  if (percent >= 80) messageEl.textContent = "Vous êtes une bombe ensemble 🔥";
+  else if (percent >= 50) messageEl.textContent = "Chimie réelle, à explorer davantage 😉";
+  else messageEl.textContent = "L’étincelle est timide, mais qui sait… 💫";
+}
+</script>
+</body>
+</html>
